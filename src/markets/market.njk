@@ -1,0 +1,71 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: markets.items
+  size: 1
+  alias: m
+permalink: "/markets/{{ m.slug }}/"
+eleventyComputed:
+  title: "Finance services in {{ m.name }}"
+  seoTitle: "{{ m.metaTitle }}"
+  description: "{{ m.metaDescription }}"
+---
+<section class="page-head">
+  <div class="container">
+    {% set crumbs = [{ name: m.name }] %}{% include "partials/breadcrumb.njk" %}
+    <p class="eyebrow">{{ m.name }}</p>
+    <h1 style="margin-top:14px;max-width:20ch">{{ m.headline }}</h1>
+    <p class="lead">{{ m.intro }}</p>
+    <div class="page-head__meta">{% for r in m.rules %}<span class="chip">{{ r }}</span>{% endfor %}</div>
+    <p style="margin-top:28px"><a class="btn btn--primary btn--lg" href="{{ site.bookingUrl or '/contact/' }}">{{ site.cta.primary }}</a></p>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Sound familiar?</p>
+      <h2>Problems we fix for {{ m.name }} SMEs.</h2>
+    </div>
+    <ul class="roles">
+      {% for p in m.problems %}
+      <li class="role reveal"><span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>{{ p }}</strong></div></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What we do for you</p>
+      <h2>Services for {{ m.name }}.</h2>
+    </div>
+    <div class="bento">
+      {% for c in services.categories | servicesByIds(m.services) %}
+      <a class="card reveal" href="/services/{{ c.slug }}/">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-{{ c.icon }}"/></svg></span>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.short }}</p>
+        <span class="card__foot">Explore <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">How it works</p><h2>Start in about a week.</h2></div>
+    {% include "partials/how-it-works.njk" %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">Questions</p><h2>About {{ m.name }}.</h2></div>
+    {% set faqItems = m.faq %}{% include "partials/faq.njk" %}
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

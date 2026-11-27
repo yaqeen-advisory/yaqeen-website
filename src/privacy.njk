@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+title: Privacy policy
+seoTitle: "Privacy Policy | Yaqeen"
+description: "How Yaqeen collects, uses and protects your information when you use our website, contact us or apply for a role."
+permalink: /privacy/
+---
+<section class="page-head">
+  <div class="container container--narrow">
+    {% set crumbs = [{ name: "Privacy policy" }] %}{% include "partials/breadcrumb.njk" %}
+    <h1 style="font-size:clamp(2.25rem,5vw,3.5rem);max-width:none">Privacy policy</h1>
+    <p class="lead" style="margin-top:14px">Last updated: 27 November 2026</p>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container container--narrow">
+    <div class="prose">
+      <p>{{ site.legalName }} ("Yaqeen", "we", "us") runs this website. This page explains what information we collect and what we do with it. We keep it short and plain.</p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li><strong>Details you send us.</strong> When you use the contact form, we receive your name, email, phone, business name, country and message.</li>
+        <li><strong>Job and talent pool applications.</strong> We receive your name, contact details, location, qualification, experience, LinkedIn link and CV.</li>
+        <li><strong>Calculator and health check inputs.</strong> These stay in your browser. We do not receive them unless you send them to us.</li>
+        <li><strong>Visit data.</strong> If analytics is switched on, we receive anonymous information such as pages viewed, device type, approximate location and how you found us. Analytics tools may use cookies.</li>
+      </ul>
+
+      <h2>Why we use it</h2>
+      <ul>
+        <li>To reply to your enquiry and prepare a proposal.</li>
+        <li>To consider you for a role, now or later.</li>
+        <li>To understand which pages help visitors, and improve the site.</li>
+      </ul>
+
+      <h2>Who we share it with</h2>
+      <p>Only with service providers that help us run the site: our website host and form handler, and our analytics tools. We do not sell your information.</p>
+
+      <h2>How long we keep it</h2>
+      <p>Enquiries: while we are in contact with you, and for a reasonable time after. Talent pool CVs: until you ask us to delete them, or for up to 24 months if we have not been in touch.</p>
+
+      <h2>Your choices</h2>
+      <p>You can ask us to show, correct or delete your information. Use the <a href="/contact/">contact page</a>{% if site.email %} or write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}. You can also block cookies in your browser settings. The site still works.</p>
+
+      <h2>Children</h2>
+      <p>This site is for business owners and job seekers. It is not meant for children.</p>
+
+      <h2>Changes</h2>
+      <p>If we change this policy, we will update the date above.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,86 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: services.categories
+  size: 1
+  alias: cat
+permalink: "/services/{{ cat.slug }}/"
+eleventyComputed:
+  title: "{{ cat.title }}"
+  seoTitle: "{{ cat.metaTitle }}"
+  description: "{{ cat.metaDescription }}"
+---
+<section class="page-head">
+  <div class="container">
+    {% set crumbs = [{ name: "Services", url: "/services/" }, { name: cat.title }] %}{% include "partials/breadcrumb.njk" %}
+    <p class="eyebrow">{{ cat.title }}</p>
+    <h1 style="margin-top:14px">{{ cat.short }}</h1>
+    <p class="lead">{{ cat.intro }}</p>
+    <div class="page-head__meta"><span class="chip">For: {{ cat.forWho }}</span></div>
+    <div class="svc-nav" style="margin-top:18px">
+      {% for i in cat.items %}<a class="chip chip--plain" href="#{{ i.title | slugify }}">{{ i.title }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="svc-list">
+      {% for i in cat.items %}
+      <article class="svc reveal" id="{{ i.title | slugify }}">
+        <div>
+          <span class="svc__n">{{ loop.index | pad2 }}</span>
+          <h2 style="font-size:1.5rem;letter-spacing:-.018em;margin-top:6px">{{ i.title }}</h2>
+          <p class="svc__desc" style="margin-top:8px">{{ i.desc }}</p>
+        </div>
+        <div>
+          <h3 style="font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">You get</h3>
+          <ul class="svc__gets" style="margin-top:12px">
+            {% for g in i.gets %}<li><svg aria-hidden="true"><use href="#i-tick"/></svg>{{ g }}</li>{% endfor %}
+          </ul>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% if cat.slug == "audit-controls-support" %}
+    <div class="note" style="margin-top:20px"><strong>Good to know:</strong> we do not sign statutory or tax audits. Your appointed auditor does. We make sure your books and documents are ready, and we handle the follow-up.</div>
+    {% endif %}
+    {% if cat.slug == "tax-compliance" %}
+    <div class="note" style="margin-top:20px"><strong>Good to know:</strong> tax rules differ in each country and change often. We confirm the current rule for your case before we file.</div>
+    {% endif %}
+  </div>
+</section>
+
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": cat.title,
+  "description": cat.metaDescription,
+  "provider": { "@id": meta.url + "/#org" },
+  "areaServed": ["India", "Saudi Arabia", "United Arab Emirates"],
+  "serviceType": cat.title
+} | dump | safe }}
+</script>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Also from Yaqeen</p>
+      <h2>Other ways we help.</h2>
+    </div>
+    <div class="bento">
+      {% for c in services.categories %}{% if c.slug != cat.slug %}
+      <a class="card" href="/services/{{ c.slug }}/">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-{{ c.icon }}"/></svg></span>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.short }}</p>
+        <span class="card__foot">Explore <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% set ctaTitle = "Want this handled for you?" %}
+{% include "partials/cta-band.njk" %}

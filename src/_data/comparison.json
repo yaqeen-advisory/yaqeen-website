@@ -1,0 +1,124 @@
+{
+  "defaultMarket": "india",
+  "defaultScope": "core",
+  "scopes": {
+    "core": { "label": "One accountant", "yaqeenName": "Yaqeen Core", "yaqeenIncludes": "Bookkeeping, tax filing, payroll and a monthly MIS" },
+    "full": { "label": "Full finance team", "yaqeenName": "Yaqeen Full", "yaqeenIncludes": "Core, plus FP&A, cash planning and a part-time finance head" }
+  },
+  "markets": {
+    "india": {
+      "label": "India",
+      "symbol": "₹",
+      "locale": "en-IN",
+      "source": { "text": "Accountant salary: Indeed India average, Sep 2026. Other lines are our estimates.", "url": "https://in.indeed.com/salaries/accountant-Salaries" },
+      "scopes": {
+        "core": {
+          "inhouse": [
+            { "label": "Accountant salary", "amount": 19300 },
+            { "label": "PF, bonus, leave, gratuity", "amount": 2900 },
+            { "label": "Software, laptop, desk", "amount": 1500 }
+          ],
+          "yaqeen": 15000
+        },
+        "full": {
+          "inhouse": [
+            { "label": "Accountant salary", "amount": 19300 },
+            { "label": "Financial analyst salary", "amount": 35000 },
+            { "label": "GST and tax consultant", "amount": 6000 },
+            { "label": "Part-time finance head", "amount": 40000 },
+            { "label": "PF, bonus, leave, gratuity", "amount": 8150 },
+            { "label": "Software, laptops, desks", "amount": 4000 }
+          ],
+          "yaqeen": 49000
+        }
+      }
+    },
+    "saudi": {
+      "label": "Saudi Arabia",
+      "symbol": "SAR ",
+      "locale": "en-US",
+      "source": { "text": "Accountant salary: Jooble Saudi Arabia average, Nov 2026. Other lines are our estimates.", "url": "https://sa.jooble.org/salary/accountant" },
+      "scopes": {
+        "core": {
+          "inhouse": [
+            { "label": "Accountant salary", "amount": 12500 },
+            { "label": "Visa, GOSI, insurance, end-of-service", "amount": 2500 },
+            { "label": "Software, laptop, desk", "amount": 400 }
+          ],
+          "yaqeen": 6000
+        },
+        "full": {
+          "inhouse": [
+            { "label": "Accountant salary", "amount": 12500 },
+            { "label": "Financial analyst salary", "amount": 13000 },
+            { "label": "Zakat and VAT consultant", "amount": 2500 },
+            { "label": "Part-time finance head", "amount": 12000 },
+            { "label": "Visa, GOSI, insurance, end-of-service", "amount": 5100 },
+            { "label": "Software, laptops, desks", "amount": 1200 }
+          ],
+          "yaqeen": 18000
+        }
+      }
+    },
+    "uae": {
+      "label": "UAE",
+      "symbol": "AED ",
+      "locale": "en-US",
+      "source": { "text": "Accountant salary: Jooble UAE average, Jul 2026. Other lines are our estimates.", "url": "https://ae.jooble.org/salary/accountant" },
+      "scopes": {
+        "core": {
+          "inhouse": [
+            { "label": "Accountant salary", "amount": 11800 },
+            { "label": "Visa, insurance, end-of-service", "amount": 2400 },
+            { "label": "Software, laptop, desk", "amount": 350 }
+          ],
+          "yaqeen": 6000
+        },
+        "full": {
+          "inhouse": [
+            { "label": "Accountant salary", "amount": 11800 },
+            { "label": "Financial analyst salary", "amount": 13000 },
+            { "label": "VAT and corporate tax consultant", "amount": 2500 },
+            { "label": "Part-time finance head", "amount": 12000 },
+            { "label": "Visa, insurance, end-of-service", "amount": 4960 },
+            { "label": "Software, laptops, desks", "amount": 1200 }
+          ],
+          "yaqeen": 18000
+        }
+      }
+    }
+  },
+  "inhouseFeatures": [
+    "One person doing every job",
+    "Work stops on leave or resignation",
+    "Hiring takes weeks, training takes months",
+    "You pay for software and equipment",
+    "Reports arrive late, if at all",
+    "Errors go unchecked"
+  ],
+  "yaqeenFeatures": [
+    "A full team, not one person",
+    "No gaps for leave or resignation",
+    "Starts in days, not weeks",
+    "Software and dashboards included",
+    "Daily WhatsApp updates, monthly MIS",
+    "Every file reviewed by a qualified accountant"
+  ],
+  "speed": [
+    {
+      "label": "Time to get started",
+      "inhouse": { "text": "4 to 8 weeks", "value": 42 },
+      "yaqeen": { "text": "About 1 week", "value": 7 }
+    },
+    {
+      "label": "Month-end books ready",
+      "inhouse": { "text": "15 to 20 days", "value": 18 },
+      "yaqeen": { "text": "5 to 7 days", "value": 6 }
+    },
+    {
+      "label": "Gap when someone leaves",
+      "inhouse": { "text": "2 to 8 weeks", "value": 30 },
+      "yaqeen": { "text": "No gap", "value": 1 }
+    }
+  ]
+}

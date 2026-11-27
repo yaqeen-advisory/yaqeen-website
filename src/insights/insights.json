@@ -1,0 +1,6 @@
+{
+  "layout": "layouts/post.njk",
+  "tags": "insights",
+  "schemaType": "article",
+  "permalink": "/insights/{{ page.fileSlug }}/"
+}

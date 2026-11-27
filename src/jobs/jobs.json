@@ -1,0 +1,5 @@
+{
+  "layout": "layouts/job.njk",
+  "tags": "jobs",
+  "permalink": "/careers/{{ page.fileSlug }}/"
+}

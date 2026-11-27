@@ -1,0 +1,72 @@
+---
+layout: layouts/base.njk
+title: GST and VAT calculator
+seoTitle: "GST, Saudi VAT & UAE VAT Calculator (Add or Remove Tax)"
+description: "Free GST and VAT calculator for India (5%, 18%, 40%), Saudi Arabia (15%) and UAE (5%). Add or remove tax, and see the CGST, SGST and IGST split."
+scripts: [tools]
+permalink: /tools/gst-vat-calculator/
+---
+<section class="page-head">
+  <div class="container">
+    {% set crumbs = [{ name: "Free tools", url: "/tools/" }, { name: "GST and VAT calculator" }] %}{% include "partials/breadcrumb.njk" %}
+    <p class="eyebrow">Free tool</p>
+    <h1 style="margin-top:14px">GST and VAT calculator</h1>
+    <p class="lead">Add tax to a price, or take it out. India, Saudi Arabia and the UAE.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="tool" data-tool="tax">
+      <form class="tool__in" onsubmit="return false" aria-label="Inputs">
+        <div class="field">
+          <label id="mk-l">Country</label>
+          <div class="mini-seg" role="group" aria-labelledby="mk-l" data-market>
+            <button type="button" data-m="in" aria-pressed="true">India GST</button>
+            <button type="button" data-m="sa" aria-pressed="false">Saudi VAT</button>
+            <button type="button" data-m="ae" aria-pressed="false">UAE VAT</button>
+          </div>
+        </div>
+        <div class="field" data-rate-wrap>
+          <label id="rate-l">Tax rate</label>
+          <div class="mini-seg" role="group" aria-labelledby="rate-l" data-rates></div>
+        </div>
+        <div class="field" data-custom-wrap hidden>
+          <label for="custom">Custom rate (%)</label>
+          <input id="custom" type="number" inputmode="decimal" min="0" step="any" value="3">
+        </div>
+        <div class="field">
+          <label id="mode-l">What do you want to do?</label>
+          <div class="mini-seg" role="group" aria-labelledby="mode-l" data-mode>
+            <button type="button" data-v="add" aria-pressed="true">Add tax</button>
+            <button type="button" data-v="remove" aria-pressed="false">Remove tax</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="amt" data-amt-label>Amount before tax</label>
+          <div class="money-field" data-money><span data-sym>₹</span><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="10000"></div>
+        </div>
+      </form>
+      <div class="tool__out" aria-live="polite">
+        <h2 data-o="label">Total with tax</h2>
+        <div class="big" data-o="gross">-</div>
+        <ul class="kv">
+          <li><span>Amount before tax</span><span data-o="net">-</span></li>
+          <li><span data-o="taxlabel">GST</span><span data-o="tax">-</span></li>
+        </ul>
+        <ul class="kv" data-split>
+          <li><span>Same state: CGST</span><span data-o="cgst">-</span></li>
+          <li><span>Same state: SGST</span><span data-o="sgst">-</span></li>
+          <li><span>Other state: IGST</span><span data-o="igst">-</span></li>
+        </ul>
+        <p class="verdict" data-o="note"></p>
+      </div>
+    </div>
+    <div class="prose" style="margin-top:48px">
+      <h2>Rates used</h2>
+      <p>India: GST has main slabs of 5%, 18% and 40%, plus nil-rated items. Special rates exist for some goods, so use the custom rate when needed. Saudi Arabia: VAT is 15%. UAE: VAT is 5%.</p>
+      <p>Rates and item classification change. Check the item's rate before you invoice. We can set up your invoicing and returns so this is handled for you.</p>
+    </div>
+  </div>
+</section>
+{% include "partials/cta-band.njk" %}
