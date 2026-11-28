@@ -10,7 +10,7 @@
     "full": {
       "label": "Full finance team",
       "yaqeenName": "Yaqeen (Full)",
-      "yaqeenIncludes": "A dedicated finance team managing Accounts, Tax, FP&A, Cash Planning and more."
+      "yaqeenIncludes": "a dedicated finance team managing Accounts, Tax, Financial Analysis, and Planning"
     }
   },
   "markets": {
@@ -19,7 +19,7 @@
       "symbol": "₹",
       "locale": "en-IN",
       "source": {
-        "text": "",
+        "text": "source",
         "url": "https://in.indeed.com/salaries/accountant-Salaries"
       },
       "scopes": {
@@ -76,8 +76,8 @@
       "symbol": "SAR ",
       "locale": "en-US",
       "source": {
-        "text": "",
-        "url": ""
+        "text": "source",
+        "url": "linkedin.com"
       },
       "scopes": {
         "core": {
@@ -133,8 +133,8 @@
       "symbol": "AED ",
       "locale": "en-US",
       "source": {
-        "text": "",
-        "url": ""
+        "text": "source",
+        "url": "linkedin.com"
       },
       "scopes": {
         "core": {
