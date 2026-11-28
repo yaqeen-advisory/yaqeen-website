@@ -1,9 +1,0 @@
-<a class="post-card{% if featured %} post-card--featured{% endif %}" href="{{ p.url }}" data-cat="{{ p.data.category }}">
-  <span class="chip">{{ p.data.category }}</span>
-  <h3>{{ p.data.title }}</h3>
-  <p>{{ p.data.summary }}</p>
-  <span class="post-card__meta">
-    <time datetime="{{ p.date | dateISO }}">{{ p.date | dateDisplay }}</time>
-    <span>{{ p.templateContent | readingTime }} min read</span>
-  </span>
-</a>
