@@ -1,0 +1,320 @@
+---
+layout: layouts/base.njk
+homepage: true
+seoTitle: "Yaqeen | Outsourced Finance Team for SMEs in India, Saudi Arabia & UAE"
+description: "Yaqeen becomes your finance team: accounting, tax, FP&A and management consulting for SMEs in India, Saudi Arabia and the UAE. Cut cost, keep certainty."
+scripts: [compare]
+---
+{% set m = comparison.markets[comparison.defaultMarket] %}
+{% set sc = m.scopes[comparison.defaultScope] %}
+{% set inTotal = sc.inhouse | sum("amount") %}
+{% set yqTotal = sc.yaqeen %}
+{% set saveMonth = inTotal - yqTotal %}
+{% set savePct = (saveMonth / inTotal * 100) | round %}
+
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <span class="hero__ar" lang="ar" dir="rtl">يقين</span>
+  </div>
+  <div class="container">
+    <p class="eyebrow reveal">Managed finance for SMEs</p>
+    <h1 class="reveal" style="--d:.05s">Yaqeen means <span class="word">Certainty<svg class="hero__tick" viewBox="0 0 48 40" aria-hidden="true"><path d="M4 22 18 35 44 5" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
+    <p class="lead reveal" style="--d:.12s">Your whole finance team, without the payroll. Accounting, tax, reports and strategy for SMEs in India, Saudi Arabia and the UAE.</p>
+    <div class="hero__cta reveal" style="--d:.18s">
+      <a class="btn btn--primary btn--lg" href="{{ site.bookingUrl or '/contact/' }}">{{ site.cta.primary }}</a>
+      <a class="btn btn--ghost btn--lg" href="#compare">{{ site.cta.secondary }}</a>
+    </div>
+    <ul class="hero__meta reveal" style="--d:.24s">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg>ACCA-qualified team</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg>Big 4 and startup experience</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg>Built on technology and AI</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cmp-wrap" id="compare" aria-labelledby="cmp-title">
+  <div class="container">
+    <div class="cmp reveal" data-cmp>
+      <div class="cmp__top">
+        <div class="cmp__title" id="cmp-title">What your finance team costs each month
+          <small>Hiring in-house vs outsourcing to Yaqeen. Pick your market and what you need.</small>
+        </div>
+        <div class="cmp__controls">
+          <div class="seg" role="group" aria-label="Market" data-seg="market">
+            <span class="seg__thumb" aria-hidden="true"></span>
+            {% for key, mk in comparison.markets %}
+            <button type="button" data-value="{{ key }}" aria-pressed="{{ 'true' if key == comparison.defaultMarket else 'false' }}">{{ mk.label }}</button>
+            {% endfor %}
+          </div>
+          <div class="seg" role="group" aria-label="What you need" data-seg="scope">
+            <span class="seg__thumb" aria-hidden="true"></span>
+            {% for key, s in comparison.scopes %}
+            <button type="button" data-value="{{ key }}" aria-pressed="{{ 'true' if key == comparison.defaultScope else 'false' }}">{{ s.label }}</button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="cmp__grid">
+        <div class="cmp__vs" aria-hidden="true">vs</div>
+
+        <div class="cmp__col cmp__col--in">
+          <div class="cmp__label"><span>Hire in-house</span></div>
+          <div class="cmp__total"><span data-out="in-total">{{ inTotal | money(m.symbol, m.locale) }}</span><small>/ month</small></div>
+          <div class="cmp__bar" aria-hidden="true"><i data-out="in-bar"></i></div>
+          <ul class="cmp__lines" data-out="in-lines">
+            {% for l in sc.inhouse %}<li><span>{{ l.label }}</span><span>{{ l.amount | money(m.symbol, m.locale) }}</span></li>{% endfor %}
+          </ul>
+        </div>
+
+        <div class="cmp__col cmp__col--yq">
+          <div class="cmp__label"><span data-out="yq-name">{{ comparison.scopes[comparison.defaultScope].yaqeenName }}</span><span class="cmp__tag">Starting from</span></div>
+          <div class="cmp__total"><span data-out="yq-total">{{ yqTotal | money(m.symbol, m.locale) }}</span><small>/ month</small></div>
+          <div class="cmp__bar" aria-hidden="true"><i data-out="yq-bar"></i></div>
+          <p class="cmp__includes"><strong>Includes:</strong> <span data-out="yq-includes">{{ comparison.scopes[comparison.defaultScope].yaqeenIncludes }}</span></p>
+        </div>
+      </div>
+
+      <div class="cmp__save" aria-live="polite">
+        <div>
+          <p class="cmp__save-main">You keep <b data-out="save-month">{{ saveMonth | money(m.symbol, m.locale) }}</b> a month. <b data-out="save-year">{{ (saveMonth * 12) | money(m.symbol, m.locale) }}</b> a year.</p>
+          <p class="cmp__save-sub">Plus a bigger team, and no gaps when someone leaves.</p>
+        </div>
+        <div class="cmp__pct"><span data-out="save-pct">{{ savePct }}</span>% less</div>
+      </div>
+
+      <div class="cmp__features">
+        <div class="cmp__fcol cmp__fcol--in">
+          <h3>Hiring in-house</h3>
+          <ul class="feat feat--no">
+            {% for f in comparison.inhouseFeatures %}<li><span class="ico"><svg aria-hidden="true"><use href="#i-cross"/></svg></span>{{ f }}</li>{% endfor %}
+          </ul>
+        </div>
+        <div class="cmp__fcol cmp__fcol--yq">
+          <h3>With Yaqeen</h3>
+          <ul class="feat feat--yes">
+            {% for f in comparison.yaqeenFeatures %}<li><span class="ico"><svg aria-hidden="true"><use href="#i-tick"/></svg></span>{{ f }}</li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <p class="cmp__source">
+        <span>Indicative figures per month. Your fee depends on your scope.</span>
+        <span data-out="source"><a href="{{ m.source.url }}" target="_blank" rel="noopener">{{ m.source.text }}</a></span>
+      </p>
+    </div>
+    <script type="application/json" id="cmp-data">{{ comparison | dump | safe }}</script>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="speed-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Time, not just money</p>
+      <h2 id="speed-h">You also get your numbers sooner.</h2>
+      <p class="lead">A decision made on last month's numbers beats one made on guesswork. Here is how the two options compare on speed.</p>
+    </div>
+    <div class="speed">
+      {% for s in comparison.speed %}
+      {% set mx = [s.inhouse.value, s.yaqeen.value] | max %}
+      <div class="speed__row reveal">
+        <h3>{{ s.label }}</h3>
+        <div class="speed__pair">
+          <div class="speed__bar"><span>In-house</span><div class="speed__track"><div class="speed__fill speed__fill--in" style="--w:{{ [(s.inhouse.value / mx * 100) | round, 100] | min }}%"><span>{{ s.inhouse.text }}</span></div></div></div>
+          <div class="speed__bar"><span>Yaqeen</span><div class="speed__track"><div class="speed__fill speed__fill--yq" style="--w:{{ [(s.yaqeen.value / mx * 100) | round, 1] | max }}%"><span>{{ s.yaqeen.text }}</span></div></div></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="small muted" style="margin-top:16px">Typical SME timings. Your onboarding time depends on how organised your records are.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="journey-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">From day zero</p>
+      <h2 id="journey-h">From the first idea to the tenth branch.</h2>
+      <p class="lead">Start with us before you open. Stay with us as you grow.</p>
+    </div>
+    <ol class="journey">
+      <li class="step step--first reveal">
+        <span class="step__n">1</span>
+        <h3>Before you start</h3>
+        <p>Does the idea work?</p>
+        <ul><li>Feasibility study</li><li>Investment needed</li><li>Payback and break-even</li></ul>
+      </li>
+      <li class="step reveal" style="--d:.06s">
+        <span class="step__n">2</span>
+        <h3>Launch</h3>
+        <p>Set it up right.</p>
+        <ul><li>Accounting setup</li><li>GST or VAT registration</li><li>Business plan and model</li></ul>
+      </li>
+      <li class="step reveal" style="--d:.12s">
+        <span class="step__n">3</span>
+        <h3>Run</h3>
+        <p>Keep it clean.</p>
+        <ul><li>Books and payroll</li><li>Tax filings</li><li>Monthly MIS</li></ul>
+      </li>
+      <li class="step reveal" style="--d:.18s">
+        <span class="step__n">4</span>
+        <h3>Grow</h3>
+        <p>Decide with numbers.</p>
+        <ul><li>Budget and forecast</li><li>Cash planning</li><li>Growth and pricing strategy</li></ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="services-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What we do</p>
+      <h2 id="services-h">One team for your whole finance function.</h2>
+      <p class="lead">Six areas. Use one, or let us run all of it.</p>
+    </div>
+    <div class="bento">
+      {% for c in services.categories %}
+      <a class="card reveal{% if loop.first %} card--green{% endif %}{% if loop.last %} card--dark{% endif %}" style="--d:{{ loop.index0 * 0.05 }}s" href="/services/{{ c.slug }}/">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-{{ c.icon }}"/></svg></span>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.short }}</p>
+        <span class="card__count">{{ c.items | length }} services</span>
+        <span class="card__foot">Explore <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink" aria-labelledby="gap-h">
+  <div class="container gap">
+    <div>
+      <p class="eyebrow">The gap</p>
+      <h2 id="gap-h" style="margin-top:14px">Big firms get strategy advisers. SMEs get guesswork.</h2>
+      <p class="lead" style="margin-top:18px">Top consulting firms work for large corporates, and charge for it. A restaurant group in Kozhikode or a trading company in Riyadh rarely gets that thinking. We bring it at SME size: fixed scope, fixed fee, a clear answer.</p>
+      <ul class="questions">
+        <li>Should I open a second branch?</li>
+        <li>Why are my margins falling?</li>
+        <li>Am I priced too low?</li>
+        <li>Is it time to enter Saudi?</li>
+        <li>How do I get more customers?</li>
+      </ul>
+      <p style="margin-top:30px"><a class="btn btn--light btn--lg" href="/services/management-consulting/">See management consulting</a></p>
+    </div>
+    <div class="gap__compare">
+      <div class="gap__row reveal"><small>Large corporates</small><strong>Top strategy firms</strong><p>Big teams. Long projects. Big fees.</p></div>
+      <div class="gap__row reveal" style="--d:.06s"><small>Most SMEs</small><strong>Gut feel and a spreadsheet</strong><p>Advice from friends, WhatsApp groups and habit.</p></div>
+      <div class="gap__row gap__row--us reveal" style="--d:.12s"><small>With Yaqeen</small><strong>The same method, sized for you</strong><p>A short project. A fixed fee. A plan you can act on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">How we keep cost low</p>
+      <h2 id="how-h">Lower cost from the way we work. Not from cutting corners.</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+        <h3>Technology</h3>
+        <p>Cloud accounting, bank feeds and live dashboards. Your data sits in one place, not in five spreadsheets.</p>
+      </div>
+      <div class="pillar reveal" style="--d:.06s">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span>
+        <h3>AI</h3>
+        <p>AI reads bills, matches bank lines and flags odd entries in minutes. A person checks every result.</p>
+      </div>
+      <div class="pillar reveal" style="--d:.12s">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+        <h3>People</h3>
+        <p>ACCA-qualified reviewers lead each account. Sharp juniors across India and the GCC do the groundwork. You pay for skill, not overhead.</p>
+      </div>
+    </div>
+    <div class="promises">
+      <div class="promise reveal"><span class="ico"><svg aria-hidden="true"><use href="#i-tick"/></svg></span><div><strong>Fixed monthly fee</strong><span>No surprise bills.</span></div></div>
+      <div class="promise reveal" style="--d:.05s"><span class="ico"><svg aria-hidden="true"><use href="#i-tick"/></svg></span><div><strong>Written scope</strong><span>You know what you get.</span></div></div>
+      <div class="promise reveal" style="--d:.1s"><span class="ico"><svg aria-hidden="true"><use href="#i-tick"/></svg></span><div><strong>Qualified review</strong><span>A human signs off every file.</span></div></div>
+      <div class="promise reveal" style="--d:.15s"><span class="ico"><svg aria-hidden="true"><use href="#i-tick"/></svg></span><div><strong>Your data is yours</strong><span>Take it with you, any time.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="markets-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Where we work</p>
+      <h2 id="markets-h">One team. Three markets.</h2>
+      <p class="lead">Local tax rules, handled by people who know them.</p>
+    </div>
+    <div class="bento">
+      {% for mk in markets.items %}
+      <a class="card reveal" style="--d:{{ loop.index0 * 0.06 }}s" href="/markets/{{ mk.slug }}/">
+        <h3>{{ mk.name }}</h3>
+        <p>{{ mk.intro }}</p>
+        <div class="chips">{% for r in mk.rules | limit(4) %}<span class="chip">{{ r }}</span>{% endfor %}</div>
+        <span class="card__foot">See how we help <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="tools-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Free tools</p>
+      <h2 id="tools-h">Try the numbers yourself.</h2>
+      <p class="lead">Three quick tools. No sign-up.</p>
+    </div>
+    <div class="bento">
+      <a class="card reveal" href="/tools/finance-health-check/">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg></span>
+        <h3>Finance health check</h3>
+        <p>Eight questions. Get your Certainty Score and what to fix first.</p>
+        <span class="card__foot">Take the check <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="card reveal" style="--d:.06s" href="/tools/break-even-payback-calculator/">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-calc"/></svg></span>
+        <h3>Break-even and payback</h3>
+        <p>How many sales do you need, and when does your investment come back?</p>
+        <span class="card__foot">Open calculator <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="card reveal" style="--d:.12s" href="/tools/gst-vat-calculator/">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-calc"/></svg></span>
+        <h3>GST and VAT calculator</h3>
+        <p>Add or remove GST, Saudi VAT or UAE VAT from any amount.</p>
+        <span class="card__foot">Open calculator <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% if collections.insightsList.length %}
+<section class="section section--white" aria-labelledby="insights-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">News & Insights</p>
+      <h2 id="insights-h">Plain-language guides on tax, finance and strategy.</h2>
+    </div>
+    <div class="posts">
+      {% for p in collections.insightsList | limit(3) %}{% include "partials/post-card.njk" %}{% endfor %}
+    </div>
+    <p style="margin-top:28px"><a class="link-arrow" href="/insights/">All insights <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="faq-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-h">Good questions, short answers.</h2>
+    </div>
+    {% set faqItems = faq.home %}{% include "partials/faq.njk" %}
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

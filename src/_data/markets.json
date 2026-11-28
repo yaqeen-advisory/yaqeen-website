@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "slug": "india",
+      "name": "India",
+      "metaTitle": "Outsourced Accounting & GST Services for SMEs in India",
+      "metaDescription": "Outsourced accounting, GST, income tax, TDS, payroll and MIS for SMEs in Kozhikode, Kerala and across India. Your finance team, without the payroll.",
+      "headline": "Finance for Indian SMEs, from Kerala to everywhere.",
+      "intro": "Based in Kozhikode, working with SMEs across India. One team for books, GST, income tax, payroll and management reports.",
+      "rules": ["GST", "Income Tax", "TDS / TCS", "Advance Tax", "PF / ESI", "Ind AS"],
+      "problems": [
+        "GST returns filed late, and input credit not matching",
+        "Books written up once a year, only for the CA",
+        "No idea of monthly profit until the audit",
+        "Cash tight even though sales are growing"
+      ],
+      "services": ["accounting-reporting", "tax-compliance", "fpa-management-reporting", "launch-feasibility"],
+      "faq": [
+        { "q": "Do you work only with businesses in Kerala?", "a": "No. We work online with SMEs across India. We are based in Kozhikode." },
+        { "q": "Which software do you use?", "a": "Yours, if you already have one: Tally, Zoho Books, QuickBooks or Xero. If not, we set one up." }
+      ]
+    },
+    {
+      "slug": "saudi-arabia",
+      "name": "Saudi Arabia",
+      "metaTitle": "Outsourced Accounting, VAT & Zakat for Saudi SMEs",
+      "metaDescription": "Outsourced accounting, VAT, Zakat, corporate income tax and ZATCA e-invoicing support for SMEs in Saudi Arabia. Your finance team, without the payroll.",
+      "headline": "Finance for Saudi SMEs. VAT, Zakat and ZATCA, handled.",
+      "intro": "Saudi rules change often. We track them for you, keep your books in order and file on time.",
+      "rules": ["VAT 15%", "Zakat", "Corporate Income Tax", "ZATCA e-invoicing", "WPS / GOSI", "IFRS"],
+      "problems": [
+        "Unsure whether Zakat or income tax applies to your ownership mix",
+        "Not ready for the next ZATCA e-invoicing wave",
+        "Books kept in spreadsheets, hard to defend in an assessment",
+        "High cost of an in-house accountant with visa and benefits"
+      ],
+      "services": ["accounting-reporting", "tax-compliance", "fpa-management-reporting", "management-consulting"],
+      "faq": [
+        { "q": "Do I pay Zakat or income tax?", "a": "It depends on who owns the company. Saudi and GCC-owned shares pay Zakat. Foreign-owned shares pay income tax. Mixed companies pay both, split by ownership. Read our guide in Insights." },
+        { "q": "Can you help us get ready for ZATCA e-invoicing?", "a": "Yes. We check which phase applies to you, help pick a compliant system and review your invoice rules." }
+      ]
+    },
+    {
+      "slug": "uae",
+      "name": "UAE",
+      "metaTitle": "Outsourced Accounting, VAT & Corporate Tax for UAE SMEs",
+      "metaDescription": "Outsourced accounting, UAE corporate tax, VAT, payroll and MIS for SMEs in Dubai, Abu Dhabi and across the UAE. Your finance team, without the payroll.",
+      "headline": "Finance for UAE SMEs. Corporate tax and VAT, sorted.",
+      "intro": "Corporate tax is new for most owners. We register you, compute it and keep your books ready for the return.",
+      "rules": ["Corporate Tax 9%", "VAT 5%", "Small Business Relief", "WPS", "IFRS"],
+      "problems": [
+        "Not sure if you must register for corporate tax",
+        "Small Business Relief not checked or claimed",
+        "VAT returns done in a rush each quarter",
+        "Books not in a state the FTA would accept"
+      ],
+      "services": ["accounting-reporting", "tax-compliance", "fpa-management-reporting", "launch-feasibility"],
+      "faq": [
+        { "q": "Does my small business pay corporate tax?", "a": "Taxable income up to AED 375,000 is taxed at 0%. Above that it is 9%. Businesses with revenue up to AED 3 million may claim Small Business Relief. You still need to register and file." },
+        { "q": "Can you handle both mainland and free zone companies?", "a": "Yes. Free zone rules differ, so we check your status first." }
+      ]
+    }
+  ]
+}

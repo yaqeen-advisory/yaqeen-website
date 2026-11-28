@@ -1,0 +1,16 @@
+<section class="section cta-band">
+  <div class="container">
+    <div class="cta-band__inner reveal">
+      <h2>{{ ctaTitle or "Ready to know your numbers?" }}</h2>
+      <p>{{ ctaText or "Tell us about your business. We reply within one working day." }}</p>
+      <div class="cta-band__actions">
+        <a class="btn btn--light btn--lg" href="{{ site.bookingUrl or '/contact/' }}">{{ site.cta.primary }}</a>
+        {% if site.whatsapp %}
+        <a class="btn btn--outline-light btn--lg" href="https://wa.me/{{ site.whatsapp | replace('+', '') | replace(' ', '') }}" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> WhatsApp us
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+---
+layout: layouts/base.njk
+---
+<article>
+  <section class="page-head">
+    <div class="container">
+      {% set crumbs = [{ name: "Careers", url: "/careers/" }, { name: title }] %}{% include "partials/breadcrumb.njk" %}
+      <p class="eyebrow">Job opening</p>
+      <h1 style="margin-top:14px">{{ title }}</h1>
+      <div class="page-head__meta">
+        <span class="chip">{{ location }}</span><span class="chip">{{ employment_type }}</span>{% if experience %}<span class="chip">{{ experience }}</span>{% endif %}
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="container contact-grid">
+      <div class="prose">{{ content | safe }}</div>
+      <div class="panel" id="apply">
+        <h2 style="font-size:1.5rem">Apply for this role</h2>
+        <form class="form" style="margin-top:18px" name="job-application" method="POST" action="/thank-you/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" data-ajax-form>
+          <input type="hidden" name="form-name" value="job-application">
+          <input type="hidden" name="job" value="{{ title }}">
+          <p class="form__bot"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field"><label for="j-name">Full name</label><input id="j-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="j-email">Email</label><input id="j-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="j-phone">Phone or WhatsApp</label><input id="j-phone" name="phone" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="j-li">LinkedIn <span class="hint">(optional)</span></label><input id="j-li" name="linkedin" type="url" placeholder="https://"></div>
+          <div class="field"><label for="j-cv">CV <span class="hint">(PDF or Word, up to 5 MB)</span></label><input id="j-cv" name="resume" type="file" accept=".pdf,.doc,.docx" required></div>
+          <div class="field"><label for="j-note">Why this role? <span class="hint">(optional)</span></label><textarea id="j-note" name="note" rows="3"></textarea></div>
+          <p class="form__status" role="status" data-status></p>
+          <button class="btn btn--primary btn--lg" type="submit">Send application</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</article>
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  "title": title,
+  "description": content,
+  "datePosted": page.date | dateISO,
+  "validThrough": closing_date,
+  "employmentType": employment_type | replace("-", "_") | upper,
+  "hiringOrganization": { "@type": "Organization", "name": site.legalName, "sameAs": meta.url + "/", "logo": meta.url + "/assets/img/yaqeen-symbol-green.svg" },
+  "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": location, "addressCountry": country | jobCountry } }
+} | dump | safe }}
+</script>

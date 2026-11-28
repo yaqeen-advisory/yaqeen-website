@@ -1,0 +1,25 @@
+{
+  "name": "Yaqeen",
+  "legalName": "Yaqeen Advisory",
+  "tagline": "Managed finance and advisory for SMEs",
+  "siteUrl": "",
+  "description": "Yaqeen runs your finance function: accounting, tax, FP&A and management consulting for SMEs in India, Saudi Arabia and the UAE.",
+  "basedIn": "Kozhikode, Kerala, India",
+  "email": "",
+  "phone": "",
+  "whatsapp": "",
+  "bookingUrl": "",
+  "social": {
+    "instagram": "https://www.instagram.com/",
+    "linkedin": "https://www.linkedin.com/",
+    "x": "https://x.com/"
+  },
+  "analytics": {
+    "ga4": "",
+    "clarity": ""
+  },
+  "cta": {
+    "primary": "Book an intro call",
+    "secondary": "See what you'd save"
+  }
+}
