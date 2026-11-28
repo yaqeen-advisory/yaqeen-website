@@ -1,0 +1,58 @@
+---
+layout: layouts/base.njk
+title: Break-even and payback calculator
+seoTitle: "Break-even & Payback Period Calculator for Small Business"
+description: "Free break-even and payback calculator. Enter your price, costs and investment to see break-even sales, margin of safety and payback period. Works in INR, SAR and AED."
+scripts: [tools]
+permalink: /tools/break-even-payback-calculator/
+---
+<section class="page-head">
+  <div class="container">
+    {% set crumbs = [{ name: "Free tools", url: "/tools/" }, { name: "Break-even and payback" }] %}{% include "partials/breadcrumb.njk" %}
+    <p class="eyebrow">Free tool</p>
+    <h1 style="margin-top:14px">Break-even and payback calculator</h1>
+    <p class="lead">How many units must you sell to cover your costs? And how long until your investment comes back?</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="tool" data-tool="breakeven">
+      <form class="tool__in" onsubmit="return false" aria-label="Inputs">
+        <div class="field">
+          <label id="cur-l">Currency</label>
+          <div class="mini-seg" role="group" aria-labelledby="cur-l" data-currency>
+            <button type="button" data-v="₹" data-l="en-IN" aria-pressed="true">INR ₹</button>
+            <button type="button" data-v="SAR " data-l="en-US" aria-pressed="false">SAR</button>
+            <button type="button" data-v="AED " data-l="en-US" aria-pressed="false">AED</button>
+          </div>
+        </div>
+        <div class="field"><label for="price">Selling price per unit</label><div class="money-field"><span data-sym>₹</span><input id="price" inputmode="decimal" type="number" min="0" step="any" value="150"></div></div>
+        <div class="field"><label for="vc">Variable cost per unit <span class="hint">(materials, packaging, commission)</span></label><div class="money-field"><span data-sym>₹</span><input id="vc" inputmode="decimal" type="number" min="0" step="any" value="60"></div></div>
+        <div class="field"><label for="fc">Fixed costs per month <span class="hint">(rent, salaries, utilities)</span></label><div class="money-field"><span data-sym>₹</span><input id="fc" inputmode="decimal" type="number" min="0" step="any" value="120000"></div></div>
+        <div class="field"><label for="inv">Initial investment <span class="hint">(optional)</span></label><div class="money-field"><span data-sym>₹</span><input id="inv" inputmode="decimal" type="number" min="0" step="any" value="1500000"></div></div>
+        <div class="field"><label for="units">Units you expect to sell per month <span class="hint">(optional)</span></label><input id="units" inputmode="decimal" type="number" min="0" step="any" value="2500"></div>
+      </form>
+      <div class="tool__out" aria-live="polite">
+        <h2>Break-even point</h2>
+        <div class="big" data-o="units">-</div>
+        <p style="margin-top:-8px;color:rgba(255,255,255,.8)">units a month, about <b data-o="perday">-</b> a day</p>
+        <ul class="kv">
+          <li><span>Profit per unit</span><span data-o="cm">-</span></li>
+          <li><span>Break-even sales a month</span><span data-o="sales">-</span></li>
+          <li><span>Margin of safety</span><span data-o="mos">-</span></li>
+          <li><span>Monthly profit at your expected sales</span><span data-o="profit">-</span></li>
+          <li><span>Payback period</span><span data-o="payback">-</span></li>
+        </ul>
+        <p class="verdict" data-o="verdict">Enter your numbers.</p>
+        <a class="btn btn--light" href="/contact/?topic=feasibility">Get a full feasibility study</a>
+      </div>
+    </div>
+    <div class="prose" style="margin-top:48px">
+      <h2>How it works</h2>
+      <p><strong>Profit per unit</strong> = selling price minus variable cost. <strong>Break-even units</strong> = fixed costs divided by profit per unit. <strong>Payback</strong> = initial investment divided by monthly profit.</p>
+      <p>This is a quick estimate. It ignores tax, loans and seasonal swings. A proper feasibility study covers those. Read more in <a href="/insights/break-even-analysis-explained/">Break-even analysis, explained with an example</a>.</p>
+    </div>
+  </div>
+</section>
+{% include "partials/cta-band.njk" %}

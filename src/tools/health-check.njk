@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+title: Finance health check
+seoTitle: "Finance Health Check for SMEs: Get Your Certainty Score"
+description: "Free 2-minute finance health check for business owners. Answer eight questions, get your Certainty Score and the three things to fix first."
+scripts: [score]
+permalink: /tools/finance-health-check/
+---
+<section class="page-head">
+  <div class="container">
+    {% set crumbs = [{ name: "Free tools", url: "/tools/" }, { name: "Finance health check" }] %}{% include "partials/breadcrumb.njk" %}
+    <p class="eyebrow">Free tool · 2 minutes</p>
+    <h1 style="margin-top:14px">How certain are your numbers?</h1>
+    <p class="lead">Eight questions. Get your Certainty Score and the three things to fix first.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="quiz" data-quiz>
+      <div class="quiz__progress" aria-hidden="true"><i></i></div>
+      <div class="quiz__card" data-card aria-live="polite">
+        <p class="quiz__n">Question 1 of 8</p>
+        <h2 class="quiz__q">Is your finance health check loading?</h2>
+        <noscript><p>This tool needs JavaScript. You can still <a href="/contact/">talk to us</a> about your finances.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+{% include "partials/cta-band.njk" %}

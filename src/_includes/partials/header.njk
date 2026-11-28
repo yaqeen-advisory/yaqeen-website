@@ -1,0 +1,70 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav">
+    <a class="nav__logo" href="/" aria-label="Yaqeen, home">
+      <img src="/assets/img/yaqeen-horizontal-green.svg" alt="Yaqeen" width="132" height="39">
+    </a>
+
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav-dd">
+        <button class="nav-dd__btn" type="button" aria-expanded="false" aria-controls="dd-services">
+          Services
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <div class="nav-dd__panel" id="dd-services">
+          {% for c in services.categories %}
+          <a href="/services/{{ c.slug }}/">
+            <svg class="icon" aria-hidden="true"><use href="#i-{{ c.icon }}"/></svg>
+            <span><strong>{{ c.title }}</strong><small>{{ c.short }}</small></span>
+          </a>
+          {% endfor %}
+          <a class="nav-dd__all" href="/services/">All services <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <a href="/tools/"{% if page.url.startsWith("/tools/") %} aria-current="page"{% endif %}>Free tools</a>
+      <a href="/insights/"{% if page.url.startsWith("/insights/") %} aria-current="page"{% endif %}>Insights</a>
+      <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+      <a href="/careers/"{% if page.url.startsWith("/careers/") %} aria-current="page"{% endif %}>Careers</a>
+    </nav>
+
+    <div class="nav__right">
+      <a class="btn btn--primary btn--sm" href="{{ site.bookingUrl or '/contact/' }}">{{ site.cta.primary }}</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet__scrim" data-sheet-close></div>
+  <div class="sheet__panel" data-sheet-panel>
+    <div class="sheet__grab" data-sheet-grab>
+      <span class="sheet__handle" aria-hidden="true"></span>
+      <div class="sheet__bar">
+        <span class="sheet__title">Menu</span>
+        <button class="sheet__close" type="button" data-sheet-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <div class="sheet__body">
+      <div class="container">
+        <p class="mobile-menu__label">Services</p>
+        <ul class="mobile-menu__list">
+          {% for c in services.categories %}
+          <li><a href="/services/{{ c.slug }}/"><svg class="icon" aria-hidden="true"><use href="#i-{{ c.icon }}"/></svg>{{ c.title }}</a></li>
+          {% endfor %}
+        </ul>
+        <p class="mobile-menu__label">Explore</p>
+        <ul class="mobile-menu__list mobile-menu__list--plain">
+          <li><a href="/tools/">Free tools</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/careers/">Careers</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <a class="btn btn--primary btn--lg btn--block" href="{{ site.bookingUrl or '/contact/' }}">{{ site.cta.primary }}</a>
+      </div>
+    </div>
+  </div>
+</div>

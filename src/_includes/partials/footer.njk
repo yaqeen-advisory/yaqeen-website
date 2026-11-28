@@ -1,0 +1,67 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/assets/img/yaqeen-horizontal-white.svg" alt="Yaqeen" width="140" height="42" loading="lazy">
+        <p>{{ site.tagline }}. Serving SMEs in India, Saudi Arabia and the UAE.</p>
+        <ul class="social" aria-label="Social media">
+          <li><a href="{{ site.social.instagram }}" target="_blank" rel="noopener me" aria-label="Yaqeen on Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="{{ site.social.linkedin }}" target="_blank" rel="noopener me" aria-label="Yaqeen on LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+          <li><a href="{{ site.social.x }}" target="_blank" rel="noopener me" aria-label="Yaqeen on X"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="Services">
+        <h2>Services</h2>
+        <ul>
+          {% for c in services.categories %}<li><a href="/services/{{ c.slug }}/">{{ c.title }}</a></li>{% endfor %}
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Markets and tools">
+        <h2>Markets</h2>
+        <ul>
+          {% for m in markets.items %}<li><a href="/markets/{{ m.slug }}/">{{ m.name }}</a></li>{% endfor %}
+        </ul>
+        <h2 class="footer-col__gap">Free tools</h2>
+        <ul>
+          <li><a href="/tools/break-even-payback-calculator/">Break-even calculator</a></li>
+          <li><a href="/tools/gst-vat-calculator/">GST and VAT calculator</a></li>
+          <li><a href="/tools/finance-health-check/">Finance health check</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/careers/">Careers</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <ul class="footer-contact">
+          {% if site.email %}<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+          {% if site.phone %}<li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a></li>{% endif %}
+          <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg><span>{{ site.basedIn }}</span></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ meta.year }} {{ site.legalName }}. All rights reserved.</p>
+      <ul>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+    <p class="footer-note">Information on this site is general and not tax, legal or investment advice. Tax rules change. Speak to us about your case.</p>
+  </div>
+</footer>
+
+{% if site.whatsapp %}
+<a class="wa-float" data-wa href="https://wa.me/{{ site.whatsapp | replace('+', '') | replace(' ', '') }}?text={{ 'Hi Yaqeen, I would like to talk about my finance needs.' | urlencode }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  <span>WhatsApp</span>
+</a>
+{% endif %}

@@ -1,0 +1,17 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all %}
+{%- if not item.data.noindex and item.url and item.url != "/sitemap.xml" and item.url != "/feed.xml" and item.url != "/robots.txt" %}
+  <url>
+    <loc>{{ meta.url }}{{ item.url }}</loc>
+    {%- if item.data.tags and ("insights" in item.data.tags or "jobs" in item.data.tags) %}
+    <lastmod>{{ item.date | dateISO }}</lastmod>
+    {%- endif %}
+  </url>
+{%- endif %}
+{%- endfor %}
+</urlset>
