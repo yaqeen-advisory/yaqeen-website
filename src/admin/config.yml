@@ -2,11 +2,11 @@
 # STEP: replace YOUR-GITHUB-USERNAME below with your real GitHub username (see GUIDE).
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/yaqeen-website
+  repo: yaqeen-advisory/yaqeen-website
   branch: main
 
-site_url: https://example.com
-display_url: https://example.com
+site_url: https://yaqeen-website-v7.netlify.app/
+display_url: https://yaqeen-website-v7.netlify.app/
 media_folder: src/assets/uploads
 public_folder: /assets/uploads
 locale: en
